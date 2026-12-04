@@ -31,11 +31,11 @@ const ContactPage = () => {
 
   return (
     <div className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[1443px] flex-col gap-2 p-6">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6 lg:min-h-full">
         <BentoNavbar active="Contact" />
 
-        <section className="grid gap-2 lg:grid-cols-[640fr_747fr]">
-          <Card className="flex min-h-[420px] flex-col justify-between gap-10 p-8 lg:h-[580px]">
+        <section className="grid gap-2 lg:flex-[580_1_0%] lg:grid-cols-[640fr_747fr]">
+          <Card className="flex min-h-[420px] flex-col justify-between gap-10 p-8 lg:min-h-[580px]">
             <div className="flex flex-col gap-6">
               <Label>Contact</Label>
               <h1 className="text-[40px] font-normal leading-[normal] text-[var(--text)] sm:text-[56px]">
@@ -53,7 +53,7 @@ const ContactPage = () => {
             </p>
           </Card>
 
-          <Card className="p-7 lg:h-[580px]">
+          <Card className="p-7 lg:min-h-[580px]">
             <form onSubmit={submit} className="flex h-full flex-col gap-4">
               <div className="flex flex-col gap-3.5">
                 <Label>Send a message</Label>
@@ -80,8 +80,8 @@ const ContactPage = () => {
           </Card>
         </section>
 
-        <section className="grid gap-2 md:grid-cols-2 lg:grid-cols-[460fr_487fr_460fr]">
-          <Card href={`mailto:${CONTACT.email}`} className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:h-[400px]" arrowClass="bottom-[29.5px] right-[29.5px]">
+        <section className="grid gap-2 md:grid-cols-2 lg:flex-[400_1_0%] lg:grid-cols-[460fr_487fr_460fr]">
+          <Card href={`mailto:${CONTACT.email}`} className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:min-h-[400px]" arrowClass="bottom-[29.5px] right-[29.5px]">
             <Label>Email</Label>
             <Title>SAY HELLO</Title>
             <p className="break-all text-[14px] text-[var(--text)]">{CONTACT.email}</p>
@@ -95,7 +95,7 @@ const ContactPage = () => {
             ))}
           </div>
 
-          <Card href="/Rod_Du-ot_CV.pdf" download target="_blank" rel="noopener noreferrer" className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:h-[400px]" arrowClass="bottom-[29.5px] right-[29.5px]">
+          <Card href="/Rod_Du-ot_CV.pdf" download target="_blank" rel="noopener noreferrer" className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:min-h-[400px]" arrowClass="bottom-[29.5px] right-[29.5px]">
             <Label>Resume</Label>
             <Title>
               DOWNLOAD

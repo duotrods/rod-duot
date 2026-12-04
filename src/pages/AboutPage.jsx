@@ -4,7 +4,7 @@ import BentoNavbar from "../components/BentoNavbar"
 import { SOCIALS } from "../components/socials"
 import ToolsMarquee from "../components/ToolsMarquee"
 import { CERTIFICATIONS, EXPERIENCES, SERVICES } from "../constants"
-import portrait from "../assets/about/portrait.png"
+import portrait from "../assets/home/portrait.png"
 import glow from "../assets/about/glow.svg"
 
 // "What I do best" slides: the first is from the design, the rest come from SERVICES
@@ -41,12 +41,12 @@ const AboutPage = () => {
 
   return (
     <div className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[1443px] flex-col gap-2 p-6">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6 lg:min-h-full">
         <BentoNavbar active="About" />
 
-        <section className="grid gap-2 md:grid-cols-2 lg:grid-cols-[640fr_424fr_315fr]">
+        <section className="grid gap-2 md:grid-cols-2 lg:flex-1 lg:grid-cols-[640fr_424fr_315fr]">
           {/* column 1: about + experience */}
-          <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-1 lg:h-[988px]">
+          <div className="flex flex-col gap-2 md:col-span-2 lg:col-span-1 lg:min-h-[988px]">
             <Card className="min-h-[420px] p-6 sm:p-8 lg:flex-[420_1_0%]">
               <div className="pointer-events-none absolute left-[46%] top-[40%] size-[440px] [opacity:var(--glow)]">
                 <div className="absolute -inset-[22.73%]">
@@ -91,9 +91,9 @@ const AboutPage = () => {
           </div>
 
           {/* column 2: photo, what I do best, tools */}
-          <div className="flex flex-col gap-2 md:min-h-[988px] lg:h-[988px] lg:min-h-0">
+          <div className="flex flex-col gap-2 md:min-h-[988px]">
             <Card className="h-[380px] md:h-auto md:flex-[420_1_0%]">
-              <img src={portrait} alt="Rod Du-ot" className="absolute inset-0 size-full object-cover object-top" />
+              <img src={portrait} alt="Rod Du-ot, black and white portrait" className="absolute inset-0 size-full origin-bottom scale-125 object-contain lg:max-[1299px]:scale-100 object-bottom" />
             </Card>
             <Card className="flex min-h-[260px] flex-col p-7 md:flex-[322_1_0%]">
               <Label>What I do best</Label>
@@ -113,7 +113,7 @@ const AboutPage = () => {
           </div>
 
           {/* column 3: socials, certifications, education, resume */}
-          <div className="flex flex-col gap-2 md:min-h-[988px] lg:h-[988px] lg:min-h-0">
+          <div className="flex flex-col gap-2 md:min-h-[988px]">
             <div className="grid grid-cols-3 gap-2">
               {SOCIALS.map(({ name, icon, href, size = 25 }) => (
                 <Card key={name} href={href} aria-label={name} className="flex h-[90px] items-center justify-center">

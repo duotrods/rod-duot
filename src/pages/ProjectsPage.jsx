@@ -11,7 +11,7 @@ const ProjectsPage = () => {
 
   return (
     <div className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[1443px] flex-col gap-2 p-6">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6">
         <BentoNavbar active="Projects" />
         <Card className="flex min-h-[190px] flex-col gap-6 p-7 md:flex-row md:justify-between">
           <div className="flex flex-col justify-between gap-4">

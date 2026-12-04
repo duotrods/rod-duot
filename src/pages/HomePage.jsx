@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Card, Label, Title, PAGE_CLASS, useBentoTheme } from "../components/bento"
 import ToolsMarquee from "../components/ToolsMarquee"
-import portrait from "../assets/home/portrait.png"
+import portrait from "../assets/about/portrait.png"
 import glow from "../assets/home/glow.svg"
 import logo from "../assets/home/logo.svg"
 import dot from "../assets/home/dot.svg"
@@ -49,10 +49,10 @@ const HomePage = () => {
 
   return (
     <div className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[1443px] flex-col gap-2 p-6">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6 lg:min-h-full">
         {/* top block */}
-        <section className="grid gap-2 md:grid-cols-2 lg:grid-cols-[640fr_424fr_315fr]">
-          <Card className="flex min-h-[460px] flex-col justify-between p-6 sm:p-8 md:col-span-2 lg:col-span-1 lg:h-[658px]">
+        <section className="grid gap-2 md:grid-cols-2 lg:flex-[658_1_0%] lg:grid-cols-[640fr_424fr_315fr]">
+          <Card className="flex min-h-[460px] flex-col justify-between p-6 sm:p-8 md:col-span-2 lg:col-span-1 lg:min-h-[658px]">
             <div className="pointer-events-none absolute left-[46%] top-[26%] size-[440px] [opacity:var(--glow)]">
               <div className="absolute -inset-[22.73%]">
                 <img src={glow} alt="" className="block size-full max-w-none" />
@@ -87,7 +87,7 @@ const HomePage = () => {
 
           <div className="flex flex-col gap-2 md:min-h-[640px] lg:min-h-0">
             <Card className="h-[380px] md:h-auto md:flex-[409_1_0%]">
-              <img src={portrait} alt="Rod Du-ot, black and white portrait" className="absolute -top-[17.7%] left-[1.8%] h-[127.6%] w-[92%] max-w-none object-cover" />
+              <img src={portrait} alt="Rod Du-ot" className="absolute inset-0 size-full object-cover object-top" />
             </Card>
             <Card soft to="/contact"className="flex min-h-[200px] flex-col gap-5 p-7 md:flex-[241_1_0%]" arrowClass="bottom-[29.5px] right-[29.5px]">
               <Label>Say Hello 👋</Label>
@@ -126,7 +126,7 @@ const HomePage = () => {
         </section>
 
         {/* bottom block */}
-        <section className="grid gap-2 md:grid-cols-2 lg:grid-cols-[499fr_433fr_447fr]">
+        <section className="grid gap-2 md:grid-cols-2 lg:flex-[322_1_0%] lg:grid-cols-[499fr_433fr_447fr]">
           <Card to="/projects" className="flex min-h-[322px] flex-col justify-between gap-6 p-7" arrowClass="right-[29.5px] top-[26.5px]">
             <div className="flex flex-col gap-3.5">
               <Label>Case Studies</Label>
@@ -151,10 +151,10 @@ const HomePage = () => {
               <Label>GitHub Activity</Label>
               <Title>CONTRIBUTION GRAPH</Title>
             </div>
-            <div className="grid w-full max-w-[420px] grid-flow-col grid-rows-7 auto-cols-fr gap-1 [filter:var(--flip)]" aria-hidden="true">
+            <div className="grid w-full grid-flow-col grid-rows-7 auto-cols-fr gap-1 [filter:var(--flip)]" aria-hidden="true">
               {WEEKS.flatMap((week, w) =>
                 [...week].map((shade, d) => (
-                  <div key={`${w}-${d}`} className="aspect-square w-full rounded-[3px]" style={{ background: SHADES[shade] }} />
+                  <div key={`${w}-${d}`} className="h-3.5 w-full rounded-[3px] sm:h-4" style={{ background: SHADES[shade] }} />
                 )),
               )}
             </div>

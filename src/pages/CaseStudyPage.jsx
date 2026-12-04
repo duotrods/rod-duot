@@ -84,7 +84,7 @@ const CaseStudyPage = () => {
 
   return (
     <div ref={page} className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[1443px] flex-col gap-2 p-6">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6">
         <BentoNavbar active="Projects" />
         {!entry ? (
           <Card to="/projects" className="flex flex-col gap-4 p-8" arrowClass="bottom-[29.5px] right-[29.5px]">
