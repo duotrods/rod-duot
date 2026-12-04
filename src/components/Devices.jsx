@@ -22,9 +22,9 @@ export const Phone = ({ src, className = "" }) => (
 )
 
 // grey stage with a laptop, plus an optional caption
-export const Shot = ({ src, caption, laptop = "w-[67%]", h = "h-[218px]", className = "" }) => (
+export const Shot = ({ src, caption, laptop = "w-[67%]", h = "h-[218px]", center = false, className = "" }) => (
   <Card className={`p-2.5 ${className}`}>
-    <div className={`flex justify-center overflow-hidden rounded-[20px] bg-[#c9c9c9] pt-3.5 ${h}`}>
+    <div className={`flex justify-center overflow-hidden rounded-[20px] bg-[#c9c9c9] ${center ? "items-center" : "pt-3.5"} ${h}`}>
       <Laptop src={src} className={laptop} />
     </div>
     {caption && <p className="px-3 pb-3 pt-4 text-[14px] text-[var(--text)]">{caption}</p>}

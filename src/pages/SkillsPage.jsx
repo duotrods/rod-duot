@@ -1,82 +1,59 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { TECHNOLOGIES, TECHNOLOGIES2, TECHNOLOGIES3, EXTRA_SKILLS } from "../constants";
-import { groupByCategory } from "../utils/groupByCategory";
-import { floatVariants } from "../utils/floatVariants";
+import { Card, Label, PAGE_CLASS, useBentoTheme } from "../components/bento"
+import BentoNavbar from "../components/BentoNavbar"
+import { TECHNOLOGIES, TECHNOLOGIES2, TECHNOLOGIES3, EXTRA_SKILLS } from "../constants"
+import { groupByCategory } from "../utils/groupByCategory"
 
-const ALL_SKILLS = [...TECHNOLOGIES, ...TECHNOLOGIES2, ...TECHNOLOGIES3, ...EXTRA_SKILLS];
+// a tool can be listed twice (with and without an icon): keep the one with the icon
+const ALL = [...TECHNOLOGIES, ...TECHNOLOGIES2, ...TECHNOLOGIES3, ...EXTRA_SKILLS].reduce((acc, t) => {
+  const i = acc.findIndex((x) => x.name === t.name)
+  if (i < 0) acc.push(t)
+  else if (!acc[i].image && t.image) acc[i] = t
+  return acc
+}, [])
 
 const SkillsPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const groups = groupByCategory(ALL_SKILLS);
+  const { style } = useBentoTheme()
+  const groups = groupByCategory(ALL)
 
   return (
-    <div className="text-stone-300 antialiased min-h-screen">
-      <div className="container mx-auto px-8 lg:px-24 pt-8 lg:pt-16">
-        {/* Page header */}
-        <div className="flex items-center justify-between mb-10">
-          <Link
-            to="/"
-            className="text-sm text-stone-400 hover:text-white transition-colors flex items-center gap-2"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+    <div className={PAGE_CLASS} style={style}>
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6">
+        <BentoNavbar />
+        <Card className="flex min-h-[190px] flex-col justify-between gap-4 p-7">
+          <Label>Skills</Label>
+          <h1 className="text-[40px] font-normal leading-none text-[var(--text)] sm:text-[56px]">MY DAILY STACK</h1>
+          <p className="text-[14px] text-[var(--text)]">
+            {ALL.length} TOOLS ACROSS {groups.length} CATEGORIES.
+          </p>
+        </Card>
 
-        <motion.h1
-          initial={{ opacity: 0, y: -40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-4xl text-center mb-4"
-        >
-          Tech Stacks
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-center text-stone-400 text-sm mb-16"
-        >
-          {ALL_SKILLS.length} tools across {groups.length} categories
-        </motion.p>
-
-        <div className="pb-20 space-y-16">
-          {groups.map((group) => (
-            <div key={group.category}>
-              <p className="text-xs uppercase tracking-widest text-stone-500 mb-8">
-                {group.category}
-              </p>
-
-              <div className="flex flex-wrap gap-x-8 gap-y-8">
-                {group.items.map(({ image, delay, name }) => (
-                  <motion.div
-                    key={name}
-                    initial="initial"
-                    animate="animate"
-                    variants={floatVariants(delay)}
-                    className="flex flex-col items-center gap-2"
-                  >
-                    {image ? (
-                      <img src={image} alt={name} className="w-10 h-10 lg:w-12 lg:h-12" />
-                    ) : (
-                      <div className="w-10 h-10 lg:w-12 lg:h-12 flex items-center justify-center rounded-lg border border-dashed border-white/20 text-stone-500 text-[10px] uppercase">
-                        {name.slice(0, 2)}
-                      </div>
-                    )}
-                    <p className="text-xs text-stone-400">{name}</p>
-                  </motion.div>
-                ))}
+        <section className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map(({ category, items }) => (
+            <Card key={category} className="flex flex-col gap-6 p-7">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="text-[20px] text-[var(--text)]">{category.toUpperCase()}</p>
+                <span className="text-[14px] text-[var(--muted)]">{String(items.length).padStart(2, "0")}</span>
               </div>
-            </div>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(72px,1fr))] gap-x-2 gap-y-4">
+                {items.map(({ image, name }) => (
+                  <li key={name} className="flex flex-col items-center gap-2 text-center">
+                    <div className="flex size-14 items-center justify-center rounded-[18px] border-[1.5px] border-white/80 bg-gradient-to-b from-[var(--tile-from)] to-[var(--tile-to)]">
+                      {image ? (
+                        <img src={image} alt="" className="size-7 object-contain" />
+                      ) : (
+                        <span className="text-[13px] text-[var(--muted)]">{name.slice(0, 2).toUpperCase()}</span>
+                      )}
+                    </div>
+                    <span className="text-[11px] leading-tight text-[var(--soft)]">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
           ))}
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
-  );
-};
+  )
+}
 
-export default SkillsPage;
+export default SkillsPage

@@ -4,6 +4,7 @@ import { Card, Label, Title, PAGE_CLASS, useBentoTheme } from "../components/ben
 import BentoNavbar from "../components/BentoNavbar"
 import { CardArt } from "../components/Devices"
 import K2Study from "./K2Study"
+import LenseStudy from "./LenseStudy"
 import { PROJECTS } from "../constants"
 import { LIST } from "../constants/projectList"
 
@@ -93,7 +94,7 @@ const CaseStudyPage = () => {
           </Card>
         ) : (
           <>
-            {slug === "k2-recovery" ? <K2Study /> : <Generic entry={entry} project={PROJECTS.find((p) => p.slug === slug)} />}
+            {slug === "k2-recovery" ? <K2Study /> : slug === "lense" ? <LenseStudy /> : <Generic entry={entry} project={PROJECTS.find((p) => p.slug === slug)} />}
             <Card to={`/projects/${next.slug}`} className="flex min-h-[130px] flex-col gap-4 p-7 pr-20" arrowClass="bottom-[29.5px] right-[29.5px]">
               <Label>Next project</Label>
               <Title>{next.title}</Title>

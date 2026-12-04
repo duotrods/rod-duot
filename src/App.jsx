@@ -9,12 +9,13 @@ import CertificationsPage from "./pages/CertificationsPage"
 import SkillsPage from "./pages/SkillsPage"
 import ExperiencePage from "./pages/ExperiencePage"
 
-// Home, About, Projects and case studies are standalone bento pages; every other page stays inside the sidebar shell until redesigned.
+// Home, About, Contact, Skills, Projects and case studies are standalone bento pages; every other page stays inside the sidebar shell until redesigned.
 const App = () => (
   <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/about" element={<AboutPage />} />
     <Route path="/contact" element={<ContactPage />} />
+    <Route path="/skills" element={<SkillsPage />} />
     <Route path="/projects" element={<ProjectsPage />} />
     <Route path="/projects/:slug" element={<CaseStudyPage />} />
     <Route
@@ -23,7 +24,6 @@ const App = () => (
         <AppShell>
           <Routes>
             <Route path="/certifications" element={<CertificationsPage />} />
-            <Route path="/skills" element={<SkillsPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
           </Routes>
         </AppShell>

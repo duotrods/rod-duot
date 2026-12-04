@@ -1,4 +1,5 @@
-import { Card, Label, Title } from "../components/bento"
+import { Card, Label } from "../components/bento"
+import { Body, Heading, Tile, ColourCard, TypeCard } from "../components/study"
 import { Laptop, Phone, Shot } from "../components/Devices"
 import s1 from "../assets/projects/k2/s1.png"
 import s2 from "../assets/projects/k2/s2.png"
@@ -39,26 +40,6 @@ const DECISIONS = [
   ["", "MOVING HOSTING TO CLOUDFLARE", "The site and its server functions run on Cloudflare Pages. Files go straight from the browser to R2 through short-lived signed URLs, so large videos never pass through a function."],
   ["", "KEEPING IT QUICK AND TESTABLE", "Lists are paginated in the database and fetch only the columns they show. Heavy libraries for maps, charts, PDF and Excel are split out. Time, statistics and location rules are plain functions covered by 99 unit tests."],
 ]
-const SWATCHES = [
-  ["Ink", "#1C2733", "28 / 39 / 51", "light", ""],
-  ["Deep", "#032A49", "3 / 42 / 73", "light", ""],
-  ["Brand", "#0865AD", "8 / 101 / 173", "light", "lg:col-start-3 lg:row-span-2 lg:row-start-1 justify-end"],
-  ["Soft", "#F3F6F9", "243 / 246 / 249", "dark", "lg:col-span-2"],
-]
-const WEIGHTS = [["Bold", 700], ["SemiBold", 600], ["Medium", 500], ["Regular", 400]]
-
-const Body = ({ children, className = "" }) => <p className={`text-[14px] leading-[22px] text-[var(--text)] ${className}`}>{children}</p>
-const Heading = ({ label, title }) => (
-  <div className="flex flex-col gap-3.5">
-    <Label>{label}</Label>
-    <Title>{title}</Title>
-  </div>
-)
-const Tile = ({ name, src }) => (
-  <div className="flex size-[42px] items-center justify-center rounded-[14px] border-[1.5px] border-white/80 bg-gradient-to-b from-[var(--tile-from)] to-[var(--tile-to)]">
-    <img src={src} alt={name} title={name} className="size-6" />
-  </div>
-)
 
 const K2Study = () => (
   <>
@@ -117,51 +98,15 @@ const K2Study = () => (
       </div>
     </section>
 
-    {/* colour */}
-    <Card className="flex flex-col gap-6 p-8">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Heading label="Design system" title="COLOUR" />
-        <Body className="text-[var(--soft)]">A calm blue-led palette taken from the K2 Recovery brand, kept high-contrast for use outdoors.</Body>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[424fr_424fr_455fr] lg:grid-rows-2">
-        {SWATCHES.map(([name, hex, rgb, tone, cls]) => (
-          <div key={name} className={`flex min-h-[179px] flex-col justify-between gap-6 rounded-[20px] p-6 ${cls}`} style={{ background: hex, color: tone === "dark" ? "#151515" : "#f2f2f2" }}>
-            <p className="my-auto font-['Poppins'] text-[22px] font-medium">{name}</p>
-            <div className="text-[12px] leading-[18px] opacity-70">
-              <p>HEX {hex}</p>
-              <p className="whitespace-pre">RGB  {rgb}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Card>
-
-    {/* typography */}
-    <Card className="flex flex-col gap-6 p-8">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Heading label="Design system" title="TYPOGRAPHY" />
-        <Body className="text-[var(--soft)]">Poppins for headings and body in the product. Rounded, open letterforms stay legible on a phone in bright daylight.</Body>
-      </div>
-      <div className="grid gap-8 font-['Poppins'] lg:grid-cols-2">
-        <div>
-          <p className="text-[64px] font-semibold leading-none text-[var(--text)] sm:text-[96px] xl:text-[128px]">Poppins</p>
-          <p className="mt-10 text-[18px] leading-[28px] text-[var(--muted)]">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</p>
-        </div>
-        <div className="flex flex-col text-[var(--text)]">
-          {WEIGHTS.map(([n, w]) => (
-            <div key={n} className="flex items-center justify-between border-t border-[var(--divider)] py-3.5 text-[26px]" style={{ fontWeight: w }}>
-              {n}<span className="font-['Geist_Mono'] text-[14px] font-normal text-[var(--muted)]">{w}</span>
-            </div>
-          ))}
-          {[["H1", "Live Incidents", "text-[34px] font-semibold"], ["H2", "Complete Job Sheet", "text-[22px] font-medium"], ["Body", "Monitor live and completed incidents in real time.", "text-[15px]"], ["Caption", "Last update 31 Oct 2026", "text-[12px]"]].map(([k, v, c]) => (
-            <div key={k} className="flex items-baseline gap-6 border-t border-[var(--divider)] py-3">
-              <span className="w-12 shrink-0 font-['Geist_Mono'] text-[12px] text-[var(--muted)]">{k}</span>
-              <span className={c}>{v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Card>
+    <ColourCard
+      blurb="A calm blue-led palette taken from the K2 Recovery brand, kept high-contrast for use outdoors."
+      swatches={[["Ink", "#1C2733", "28 / 39 / 51"], ["Deep", "#032A49", "3 / 42 / 73"], ["Brand", "#0865AD", "8 / 101 / 173"], ["Soft", "#F3F6F9", "243 / 246 / 249", true]]}
+    />
+    <TypeCard
+      font="Poppins"
+      blurb="Poppins for headings and body in the product. Rounded, open letterforms stay legible on a phone in bright daylight."
+      samples={["Live Incidents", "Complete Job Sheet", "Monitor live and completed incidents in real time.", "Last update 31 Oct 2026"]}
+    />
 
     {/* job sheet */}
     <section className="grid gap-2 lg:grid-cols-[460fr_927fr]">
