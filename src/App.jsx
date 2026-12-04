@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { Hero, RoleStrip, Technologies, Project, Work, GithubActivity } from "./pages/HomeSections"
+import { Routes, Route } from 'react-router-dom'
+import HomePage from "./pages/HomePage"
+import AboutPage from "./pages/AboutPage"
+import ContactPage from "./pages/ContactPage"
 import AppShell from "./components/shell/AppShell"
 import ProjectsPage from "./pages/ProjectsPage"
 import CaseStudyPage from "./pages/CaseStudyPage"
@@ -8,41 +9,27 @@ import CertificationsPage from "./pages/CertificationsPage"
 import SkillsPage from "./pages/SkillsPage"
 import ExperiencePage from "./pages/ExperiencePage"
 
-const HomePage = () => {
-  const location = useLocation()
-
-  useEffect(() => {
-    if (!location.hash) return
-    const id = location.hash.slice(1)
-    const frame = requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [location.hash])
-
-  return (
-    <div className="container mx-auto px-8 lg:px-24 pt-8 lg:pt-16">
-      <Hero />
-      <RoleStrip />
-      <Technologies />
-      <Project />
-      <Work />
-      <GithubActivity />
-    </div>
-  )
-}
-
+// Home, About, Projects and case studies are standalone bento pages; every other page stays inside the sidebar shell until redesigned.
 const App = () => (
-  <AppShell>
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/projects" element={<ProjectsPage />} />
-      <Route path="/projects/:slug" element={<CaseStudyPage />} />
-      <Route path="/certifications" element={<CertificationsPage />} />
-      <Route path="/skills" element={<SkillsPage />} />
-      <Route path="/experience" element={<ExperiencePage />} />
-    </Routes>
-  </AppShell>
+  <Routes>
+    <Route path="/" element={<HomePage />} />
+    <Route path="/about" element={<AboutPage />} />
+    <Route path="/contact" element={<ContactPage />} />
+    <Route path="/projects" element={<ProjectsPage />} />
+    <Route path="/projects/:slug" element={<CaseStudyPage />} />
+    <Route
+      path="/*"
+      element={
+        <AppShell>
+          <Routes>
+            <Route path="/certifications" element={<CertificationsPage />} />
+            <Route path="/skills" element={<SkillsPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+          </Routes>
+        </AppShell>
+      }
+    />
+  </Routes>
 )
 
 export default App

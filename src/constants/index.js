@@ -556,6 +556,13 @@ export const CONTACT = {
 
 export const CERTIFICATIONS = [
   {
+    title: "Foundations of Cybersecurity",
+    issuer: "Coursera",
+    date: "Jul 31, 2026",
+    category: "Cybersecurity",
+    url: "https://www.coursera.org/account/accomplishments/verify/ATRMRNNZQ1RH?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course",
+  },
+  {
     title: "Cybersecurity Essentials",
     issuer: "Cisco Networking Academy",
     date: "Dec 16, 2023",
