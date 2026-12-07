@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Card, Label, Title, PAGE_CLASS, useBentoTheme } from "../components/bento"
+import { Card, Label, Title, PAGE_CLASS, useBentoTheme, useFitHeight } from "../components/bento"
 import ToolsMarquee from "../components/ToolsMarquee"
 import portrait from "../assets/about/portrait.png"
 import glow from "../assets/home/glow.svg"
@@ -9,7 +9,7 @@ import plus from "../assets/home/plus.svg"
 import sun from "../assets/home/sun.svg"
 import thumbLense from "../assets/home/thumb-lense.png"
 import thumbK2 from "../assets/home/thumb-k2.png"
-import thumbPharmacy from "../assets/home/thumb-pharmacy.png"
+import thumbInacio from "../assets/projects/inacio/cover.jpg"
 
 const EMAIL = "mailto:duotrodolinor@gmail.com"
 const GITHUB = "https://github.com/duotrods"
@@ -19,7 +19,7 @@ const LINKEDIN = "https://www.linkedin.com/in/rod-olinor-du-ot-87a912278/"
 const THUMBS = [
   ["Lense", thumbLense],
   ["K2 Recovery", thumbK2],
-  ["Remote Pharmacy", thumbPharmacy],
+  ["Inacio Construction", thumbInacio],
 ]
 
 // 22 weeks x 7 days, shade a (lightest) .. e (darkest), copied from the Figma graph
@@ -42,14 +42,18 @@ const useClock = () => {
   }
 }
 
+// 658 top row + 322 bottom row + 8 gap + 48 padding: the shortest the desktop layout can be
+const DESIGN_HEIGHT = 1036
+
 const HomePage = () => {
+  const fit = useFitHeight(DESIGN_HEIGHT)
   const { mode, setMode, style } = useBentoTheme()
   const { day, time } = useClock()
   const dark = mode === "dark"
 
   return (
     <div className={PAGE_CLASS} style={style}>
-      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6 lg:min-h-full">
+      <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6" style={fit}>
         {/* top block */}
         <section className="grid gap-2 md:grid-cols-2 lg:flex-[658_1_0%] lg:grid-cols-[640fr_424fr_315fr]">
           <Card className="flex min-h-[460px] flex-col justify-between p-6 sm:p-8 md:col-span-2 lg:col-span-1 lg:min-h-[658px]">
@@ -87,7 +91,7 @@ const HomePage = () => {
 
           <div className="flex flex-col gap-2 md:min-h-[640px] lg:min-h-0">
             <Card className="h-[380px] md:h-auto md:flex-[409_1_0%]">
-              <img src={portrait} alt="Rod Du-ot" className="absolute inset-0 size-full object-cover object-top" />
+              <img src={portrait} alt="Rod Du-ot" className="absolute left-1/2 top-[9%] h-[158%] w-auto max-w-none -translate-x-1/2" />
             </Card>
             <Card soft to="/contact"className="flex min-h-[200px] flex-col gap-5 p-7 md:flex-[241_1_0%]" arrowClass="bottom-[29.5px] right-[29.5px]">
               <Label>Say Hello 👋</Label>
@@ -139,7 +143,7 @@ const HomePage = () => {
             <div className="grid grid-cols-3 gap-2.5">
               {THUMBS.map(([name, src]) => (
                 <figure key={name}>
-                  <img src={src} alt={`${name} preview`} className="aspect-[141/90] w-full rounded-[14px] object-cover" />
+                  <img src={src} alt={`${name} preview`} className="aspect-[141/90] w-full rounded-[14px] object-cover lg:aspect-auto lg:h-[110px]" />
                   <figcaption className="mt-2 text-[12px] text-[var(--text)]">{name}</figcaption>
                 </figure>
               ))}

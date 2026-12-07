@@ -1,6 +1,6 @@
 import { Card } from "../components/bento"
 import { Laptop, Shot } from "../components/Devices"
-import { Body, Heading, Tile, Meta, Pills, ColourCard, TypeCard } from "../components/study"
+import { Body, Heading, Meta, Pills, ColourCard, TypeCard, Stack } from "../components/study"
 import signin from "../assets/projects/lense/signin.png"
 import dashboard from "../assets/projects/lense/dashboard.png"
 import staffDashboard from "../assets/projects/lense/staff-dashboard.png"
@@ -13,11 +13,11 @@ import liveop from "../assets/projects/lense/liveop.png"
 import cctvop from "../assets/projects/lense/cctvop.png"
 import adminDashboard from "../assets/projects/lense/admin-dashboard.png"
 import adminSchemes from "../assets/projects/lense/admin-schemes.png"
-import react from "../assets/projects/k2/react.svg"
-import vite from "../assets/projects/k2/vite.svg"
-import tailwind from "../assets/projects/k2/tailwind.svg"
-import cloudflare from "../assets/projects/k2/cloudflare.svg"
-import firebase from "../assets/projects/lense/firebase.svg"
+import react from "../assets/tools/react.svg"
+import vite from "../assets/tools/vite.svg"
+import tailwind from "../assets/tools/tailwind.svg"
+import cloudflare from "../assets/tools/cloudflare.svg"
+import firebase from "../assets/tools/firebase.svg"
 
 const STACK = [["React", react], ["Vite", vite], ["Tailwind CSS", tailwind], ["Cloudflare", cloudflare], ["Firebase", firebase]]
 const ROLES = [
@@ -92,7 +92,7 @@ const LenseStudy = () => (
           <Body className="max-w-[580px] leading-6">
             LENSE by Chellan is a web platform for highway CCTV monitoring and incident reporting. Staff record what they see on camera, and clients follow incidents, camera faults and reports for their own road schemes.
           </Body>
-          <Pills tags={["Web", "AI", "Software"]} />
+          <Pills tags={["Web", "Software"]} />
         </div>
       </div>
       <div className="relative aspect-[691/576] overflow-hidden rounded-[20px] border-[1.5px] border-white/60 bg-gradient-to-b from-[#cfcfcf] to-[#b4b4b4] lg:aspect-auto lg:h-full">
@@ -106,7 +106,7 @@ const LenseStudy = () => (
       <Meta label="Role"><p className="text-[16px] font-medium leading-[22px] text-[var(--text)]">Design and development</p></Meta>
       <Meta label="Timeline"><p className="text-[16px] font-medium leading-[22px] text-[var(--text)]">November 2025 – November 2026</p></Meta>
       <Meta label="Platforms"><p className="text-[16px] font-medium leading-[22px] text-[var(--text)]">Responsive web app</p></Meta>
-      <Meta label="Stack"><div className="flex flex-wrap gap-1.5">{STACK.map(([n, s]) => <Tile key={n} name={n} src={s} />)}</div></Meta>
+      <Stack stack={STACK} />
     </section>
 
     {/* what it handles + roles */}

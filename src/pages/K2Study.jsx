@@ -1,5 +1,5 @@
 import { Card, Label } from "../components/bento"
-import { Body, Heading, Tile, ColourCard, TypeCard } from "../components/study"
+import { Body, Heading, ColourCard, TypeCard, Stack } from "../components/study"
 import { Laptop, Phone, Shot } from "../components/Devices"
 import s1 from "../assets/projects/k2/s1.png"
 import s2 from "../assets/projects/k2/s2.png"
@@ -18,12 +18,12 @@ import s14 from "../assets/projects/k2/s14.png"
 import s15 from "../assets/projects/k2/s15.png"
 import s16 from "../assets/projects/k2/s16.png"
 import s17 from "../assets/projects/k2/s17.png"
-import react from "../assets/projects/k2/react.svg"
-import vite from "../assets/projects/k2/vite.svg"
-import tailwind from "../assets/projects/k2/tailwind.svg"
-import supabase from "../assets/projects/k2/supabase.svg"
-import cloudflare from "../assets/projects/k2/cloudflare.svg"
-import capacitor from "../assets/projects/k2/capacitor.svg"
+import react from "../assets/tools/react.svg"
+import vite from "../assets/tools/vite.svg"
+import tailwind from "../assets/tools/tailwind.svg"
+import supabase from "../assets/tools/supabase-logo-icon.svg"
+import cloudflare from "../assets/tools/cloudflare.svg"
+import capacitor from "../assets/tools/capacitor.svg"
 
 const STACK = [["React", react], ["Vite", vite], ["Tailwind CSS", tailwind], ["Supabase", supabase], ["Cloudflare", cloudflare], ["Capacitor", capacitor]]
 const META = [["Role", "Design and development"], ["Timeline", "June – November 2026"], ["Platforms", "Responsive web, installable PWA, Android"]]
@@ -75,10 +75,7 @@ const K2Study = () => (
           <p className="text-[16px] font-medium leading-[22px] text-[var(--text)]">{v}</p>
         </Card>
       ))}
-      <Card className="flex min-h-[130px] flex-col gap-4 p-7">
-        <p className="text-[16px] text-[var(--muted)]">Stack</p>
-        <div className="flex flex-wrap gap-1.5">{STACK.map(([n, s]) => <Tile key={n} name={n} src={s} />)}</div>
-      </Card>
+      <Stack stack={STACK} />
     </section>
 
     {/* problem + audiences */}

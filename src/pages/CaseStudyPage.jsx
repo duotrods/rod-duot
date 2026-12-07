@@ -1,10 +1,13 @@
 import { useEffect, useRef } from "react"
-import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { Card, Label, Title, PAGE_CLASS, useBentoTheme } from "../components/bento"
 import BentoNavbar from "../components/BentoNavbar"
 import { CardArt } from "../components/Devices"
 import K2Study from "./K2Study"
 import LenseStudy from "./LenseStudy"
+import DentalStudy from "./DentalStudy"
+import InacioStudy from "./InacioStudy"
+import AllTimesStudy from "./AllTimesStudy"
 import { PROJECTS } from "../constants"
 import { LIST } from "../constants/projectList"
 
@@ -71,6 +74,15 @@ const Generic = ({ entry, project }) => (
   </>
 )
 
+// projects with their own designed page; the rest use <Generic>
+const STUDIES = {
+  "k2-recovery": K2Study,
+  lense: LenseStudy,
+  "family-dental": DentalStudy,
+  "inacio-general-construction": InacioStudy,
+  "all-times-construction": AllTimesStudy,
+}
+
 const CaseStudyPage = () => {
   const { slug } = useParams()
   const { style } = useBentoTheme()
@@ -82,6 +94,7 @@ const CaseStudyPage = () => {
   const i = LIST.findIndex((p) => p.slug === slug)
   const entry = LIST[i]
   const next = LIST[(i + 1) % LIST.length]
+  const Study = STUDIES[slug]
 
   return (
     <div ref={page} className={PAGE_CLASS} style={style}>
@@ -94,7 +107,26 @@ const CaseStudyPage = () => {
           </Card>
         ) : (
           <>
-            {slug === "k2-recovery" ? <K2Study /> : slug === "lense" ? <LenseStudy /> : <Generic entry={entry} project={PROJECTS.find((p) => p.slug === slug)} />}
+            {/* sticky so the way back stays in reach while reading */}
+            <div className="sticky top-3 z-20">
+              <Card className="flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-2.5 shadow-md">
+                <div className="flex min-w-0 items-center gap-4">
+                  <Link to="/projects" state={{ restore: true }} className="shrink-0 rounded-[18px] bg-[var(--text)] px-[18px] py-[9px] text-[14px] text-[var(--from)] hover:opacity-85">
+                    ← Back to Projects
+                  </Link>
+                  <p className="truncate text-[16px] text-[var(--text)]">{entry.title}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                  {entry.tags.map((t) => (
+                    <span key={t} className="rounded-[18px] bg-black/[0.08] px-[14px] py-[9px] text-[var(--text)]">{t}</span>
+                  ))}
+                  <span className="px-3 text-[var(--muted)]">
+                    {String(i + 1).padStart(2, "0")} / {String(LIST.length).padStart(2, "0")}
+                  </span>
+                </div>
+              </Card>
+            </div>
+            {Study ? <Study /> : <Generic entry={entry} project={PROJECTS.find((p) => p.slug === slug)} />}
             <Card to={`/projects/${next.slug}`} className="flex min-h-[130px] flex-col gap-4 p-7 pr-20" arrowClass="bottom-[29.5px] right-[29.5px]">
               <Label>Next project</Label>
               <Title>{next.title}</Title>

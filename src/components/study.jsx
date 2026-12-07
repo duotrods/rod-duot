@@ -1,4 +1,5 @@
 import { Card, Label, Title } from "./bento"
+import ToolsMarquee from "./ToolsMarquee"
 
 // Shared pieces of the case-study pages (K2 Recovery, Lense, ...)
 
@@ -22,6 +23,15 @@ export const Meta = ({ label, children }) => (
     <p className="text-[16px] text-[var(--muted)]">{label}</p>
     {children}
   </Card>
+)
+
+export const Stack = ({ stack, label = "Stack" }) => (
+  <Meta label={label}>
+    {/* bleeds past the card padding so the row spans the whole box */}
+    <div className="-mx-7">
+      <ToolsMarquee size={60} repeat={3} tools={stack.map(([name, image]) => ({ name, image }))} />
+    </div>
+  </Meta>
 )
 
 export const Pills = ({ tags }) => (
@@ -57,30 +67,60 @@ export const ColourCard = ({ blurb, swatches }) => (
 
 const WEIGHTS = [["Bold", 700], ["SemiBold", 600], ["Medium", 500], ["Regular", 400]]
 
-export const TypeCard = ({ font, blurb, samples }) => (
+const SCALE = [["H1", "text-[34px] font-semibold"], ["H2", "text-[22px] font-medium"], ["Body", "text-[15px]"], ["Caption", "text-[12px]"]]
+
+// `weights` rows are [name, weight, family?]; `scale` rows are [key, sample, classes, family?]
+export const TypeCard = ({ font, family = `'${font}', sans-serif`, blurb, samples, weights = WEIGHTS, scale = SCALE.map(([k, c], i) => [k, samples[i], c]), titleClass = "text-[56px] sm:text-[80px] xl:text-[104px]" }) => (
   <Card className="flex flex-col gap-6 p-8">
     <div className="grid gap-4 lg:grid-cols-2">
       <Heading label="Design system" title="TYPOGRAPHY" />
       <Body className="text-[var(--soft)]">{blurb}</Body>
     </div>
-    <div className="grid gap-8 lg:grid-cols-2" style={{ fontFamily: `'${font}', sans-serif` }}>
+    <div className="grid gap-8 lg:grid-cols-2" style={{ fontFamily: family }}>
       <div>
-        <p className="text-[56px] font-semibold leading-none text-[var(--text)] sm:text-[80px] xl:text-[104px]">{font}</p>
+        <p className={`font-semibold leading-none text-[var(--text)] ${titleClass}`}>{font}</p>
         <p className="mt-10 text-[18px] leading-[28px] text-[var(--muted)]">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</p>
       </div>
       <div className="flex flex-col text-[var(--text)]">
-        {WEIGHTS.map(([n, w]) => (
-          <div key={n} className="flex items-center justify-between border-t border-[var(--divider)] py-3.5 text-[26px]" style={{ fontWeight: w }}>
+        {weights.map(([n, w, f]) => (
+          <div key={n} className="flex items-center justify-between border-t border-[var(--divider)] py-3.5 text-[26px]" style={{ fontWeight: w, fontFamily: f }}>
             {n}<span className="font-['Geist_Mono'] text-[14px] font-normal text-[var(--muted)]">{w}</span>
           </div>
         ))}
-        {[["H1", samples[0], "text-[34px] font-semibold"], ["H2", samples[1], "text-[22px] font-medium"], ["Body", samples[2], "text-[15px]"], ["Caption", samples[3], "text-[12px]"]].map(([k, v, c]) => (
+        {scale.map(([k, v, c, f]) => (
           <div key={k} className="flex items-baseline gap-6 border-t border-[var(--divider)] py-3">
-            <span className="w-12 shrink-0 font-['Geist_Mono'] text-[12px] text-[var(--muted)]">{k}</span>
-            <span className={c}>{v}</span>
+            <span className="w-[72px] shrink-0 font-['Geist_Mono'] text-[12px] text-[var(--muted)]">{k}</span>
+            <span className={c} style={{ fontFamily: f }}>{v}</span>
           </div>
         ))}
       </div>
     </div>
   </Card>
+)
+
+// `grid` is the Figma drawing of the 1440px, 12-column grid
+export const SpacingAndGrid = ({ title, blurb, steps, color, grid, margin = 80 }) => (
+  <section className="grid gap-2 lg:grid-cols-[690fr_697fr]">
+    <Card className="flex flex-col gap-3 p-8">
+      <Heading label="Design system" title={title} />
+      <p className="text-[13px] text-[var(--muted)]">{blurb}</p>
+      <ul className="mt-3">
+        {steps.map(([px, use]) => (
+          <li key={px} className="grid h-10 grid-cols-[34px_minmax(0,240px)_1fr] items-center gap-4 border-b border-[var(--divider)] last:border-b-0">
+            <span className="text-[15px] text-[var(--text)]">{px}</span>
+            <span className="h-[22px] rounded-md" style={{ width: `${(px / 120) * 100}%`, background: color }} />
+            <span className="text-[12px] leading-4 text-[var(--muted)]">{use}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+    <Card className="flex flex-col gap-3 p-8">
+      <Heading label="Design system" title="LAYOUT GRID" />
+      <p className="text-[13px] text-[var(--muted)]">A 1440px canvas on 12 columns, with {margin}px page margins and a 24px gutter.</p>
+      {/* the drawing has dark ink, so it keeps a light panel in dark mode */}
+      <div className="my-auto rounded-[20px] bg-[#dedede]">
+        <img src={grid} alt={`Layout grid: 1440px wide, 12 columns, 24px gutter, ${margin}px margin, stretch`} className="w-full" />
+      </div>
+    </Card>
+  </section>
 )

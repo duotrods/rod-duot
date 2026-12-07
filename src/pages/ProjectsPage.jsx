@@ -1,16 +1,35 @@
-import { useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
+import { useLocation, useNavigationType } from "react-router-dom"
 import { Card, Label, PAGE_CLASS, useBentoTheme } from "../components/bento"
 import BentoNavbar from "../components/BentoNavbar"
 import { CardArt } from "../components/Devices"
 import { FILTERS, LIST } from "../constants/projectList"
 
+// where the visitor was, so returning from a project lands on the same spot
+const saved = { filter: "All", top: 0 }
+
 const ProjectsPage = () => {
+  // POP = browser back; state.restore = the back button on a project page
+  const navType = useNavigationType()
+  const { state } = useLocation()
+  const returning = navType === "POP" || state?.restore
+  const page = useRef(null)
   const { style } = useBentoTheme()
-  const [filter, setFilter] = useState("All")
+  const [filter, setFilter] = useState(returning ? saved.filter : "All")
+  saved.filter = filter
+
+  // restore on the way in, remember on the way out
+  useLayoutEffect(() => {
+    const el = page.current
+    if (returning) el.scrollTop = saved.top
+    return () => {
+      saved.top = el.scrollTop
+    }
+  }, [])
   const items = LIST.filter((p) => filter === "All" || p.filters.includes(filter))
 
   return (
-    <div className={PAGE_CLASS} style={style}>
+    <div ref={page} className={PAGE_CLASS} style={style}>
       <main className="mx-auto flex max-w-[2200px] flex-col gap-2 p-6">
         <BentoNavbar active="Projects" />
         <Card className="flex min-h-[190px] flex-col gap-6 p-7 md:flex-row md:justify-between">

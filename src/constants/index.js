@@ -1,22 +1,13 @@
 //Projects
 import hrportal from "../assets/projects/HR Portal.png";
 import taskade from "../assets/projects/Taskadee.png";
-import mistify from "../assets/projects/Mistify.png";
-import mistify2 from "../assets/projects/Mistify Admin.png";
-import instagram from "../assets/projects/instagram.png";
-import vaxcare from "../assets/projects/VaxCare.png";
 import alfa from "../assets/projects/Alfa.png";
 import csfs from "../assets/projects/CSFS.png";
 import merryls from "../assets/projects/Merryls.png";
 import beta from "../assets/projects/Betapeak.png";
-import scatter from "../assets/projects/Scatter.png";
-import jersey1 from "../assets/projects/jersey1.png";
-import jersey2 from "../assets/projects/jersey2.png";
-import jersey3 from "../assets/projects/jersey3.png";
 import DOSTcerts from "../assets/projects/DOSTCerts.png";
 import DOSTposter from "../assets/projects/DOSTPosters.png";
 import Az from "../assets/projects/A-Z.png";
-import ECCU from "../assets/projects/ECCU.png";
 import fblinking from "../assets/projects/fblinking.png";
 import juniorprodesign from "../assets/projects/juniorprodesign.png";
 import oliverassm from "../assets/projects/oliveirassm.png";
@@ -61,6 +52,21 @@ import typescript from "../assets/tools/typescript.svg";
 import vite from "../assets/tools/vite.svg";
 import wordpress from "../assets/tools/wordpress.svg";
 import xampp from "../assets/tools/xampp.svg";
+import supabase from "../assets/tools/supabase-logo-icon.svg";
+import nodejs from "../assets/tools/nodejs.svg";
+import daisyui from "../assets/tools/daisyui.svg";
+import cloudflare from "../assets/tools/cloudflare.svg";
+import n8n from "../assets/tools/n8n.svg";
+import ghl from "../assets/tools/ghl.jpg";
+import claude from "../assets/tools/claude.svg";
+import claudecode from "../assets/tools/claudecode.svg";
+import codex from "../assets/tools/codex.svg";
+import chatgpt from "../assets/tools/openai.svg";
+import antigravity from "../assets/tools/antigravity.svg";
+import github from "../assets/tools/github.svg";
+import vscode from "../assets/tools/vscode.svg";
+import discord from "../assets/tools/discord.svg";
+import clickup from "../assets/tools/clickup.svg";
 
 //Icons
 import { FaPencilRuler, FaLaptopCode, FaMobileAlt, FaDraftingCompass, FaCode, FaLayerGroup } from "react-icons/fa";
@@ -239,20 +245,6 @@ export const PROJECTS = [
     technologies: [{ name: "Figma", image: figma }],
   },
   {
-    slug: "ec-council-university",
-    categories: ["UI/UX Design", "Web Design"],
-    title: "EC-Council University",
-    image: ECCU,
-    role: "UI/UX Designer",
-    problem: "The university needed a landing page that presented key academic programs professionally with clear navigation and visual hierarchy.",
-    process: "I studied higher-education landing page conventions and identified how to balance authority with accessibility. After defining a clear information hierarchy for the programs, I built out a structured Figma design with strong typographic contrast and obvious CTAs.",
-    solution: "Designed a professional, modern landing page in Figma that highlights programs with strong visual structure and intuitive navigation.",
-    link: "",
-    images: [],
-    description: "I designed the EC-Council University landing page in Figma, focusing on a professional and modern layout that highlights key academic programs while ensuring clear navigation and strong visual hierarchy.",
-    technologies: [{ name: "Figma", image: figma }],
-  },
-  {
     slug: "sixeleven-hr-portal",
     categories: ["UI/UX Design", "Web Design", "Web Development"],
     title: "SixEleven HR Portal",
@@ -268,7 +260,7 @@ export const PROJECTS = [
   },
   {
     slug: "dost-csfs",
-    categories: ["UI/UX Design", "Web Design", "Web Development"],
+    categories: ["UI/UX Design", "Web Design", "Software"],
     title: "DOST CSFS",
     image: csfs,
     role: "Full Stack Developer & UI/UX Designer",
@@ -309,20 +301,6 @@ export const PROJECTS = [
     technologies: [{ name: "Ionic", image: ionic }, { name: "Angular", image: angular }, { name: "TypeScript", image: typescript }, { name: "Firebase", image: firebase }],
   },
   {
-    slug: "scatter-plot-bi-report",
-    categories: ["UI/UX Design", "BI Report"],
-    title: "SCATTER PLOT BI REPORT",
-    image: scatter,
-    role: "Business Intelligence Developer",
-    problem: "The team needed an interactive way to analyze and visualize inventory data relationships from Fishbowl.",
-    process: "I pulled data from Fishbowl’s MySQL backend and mapped out the relationships that would be most insightful in a scatter plot format. I built the visualization layer with vanilla HTML, CSS, and JS, then added dynamic filter controls so users could slice the data in real time.",
-    solution: "Developed an interactive scatter plot with dynamic filtering options using Fishbowl Inventory, HTML, CSS, JS, and MySQL.",
-    link: "",
-    images: [],
-    description: "I developed an interactive scatter plot using Fishbowl Inventory, allowing for in-depth analysis of data relationships. Integrated filtering options for dynamic visualization, enabling users to view specific data ranges and insights.",
-    technologies: [{ name: "Figma", image: figma }, { name: "Fishbowl", image: fishbowl }, { name: "HTML", image: html }, { name: "CSS", image: css }, { name: "JavaScript", image: js }, { name: "MySQL", image: mysql }],
-  },
-  {
     slug: "alfa-manufacturing",
     categories: ["UI/UX Design", "Web Design"],
     title: "Alfa Manufacturing Group Website",
@@ -337,34 +315,6 @@ export const PROJECTS = [
     technologies: [{ name: "Figma", image: figma }],
   },
   {
-    slug: "mistify-app",
-    categories: ["UI/UX Design", "App Design"],
-    title: "Mistify: Smart Humidity Management Solution for Plants Cultivators",
-    image: mistify,
-    role: "UI/UX Designer",
-    problem: "Plant cultivators needed an intuitive mobile interface to monitor and control humidity for optimal mushroom growth.",
-    process: "I defined the core sensor data views and control flows needed for cultivation management. I sketched low-fidelity flows for real-time monitoring, alerts, and manual overrides, then designed high-fidelity screens in Figma with a clean dashboard aesthetic suited to data-heavy displays.",
-    solution: "Designed the Mistify smart assistant app in Figma with efficiency-focused features for monitoring and controlling cultivation environments.",
-    link: "",
-    images: [],
-    description: "Smart assistant for managing humidity in plant cultivation. With cutting-edge features designed for efficiency, Mistify helps you monitor, control, and optimize your mushroom growth environment effortlessly.",
-    technologies: [{ name: "Figma", image: figma }, { name: "Photoshop", image: photoshop }],
-  },
-  {
-    slug: "mistify-admin",
-    categories: ["UI/UX Design", "Web Design"],
-    title: "Mistify Admin UI",
-    image: mistify2,
-    role: "UI/UX Designer",
-    problem: "Cultivation managers needed a centralized admin portal with clear visibility into humidity, temperature, and system performance.",
-    process: "I mapped out the data types and management actions required by the admin role, then designed a dashboard layout in Figma that prioritised at-a-glance metrics while keeping detailed configuration accessible through a clean side-navigation structure.",
-    solution: "Designed the Mistify Admin Portal in Figma with a precision-focused layout for comprehensive mushroom cultivation management.",
-    link: "",
-    images: [],
-    description: "Centralized hub for managing and monitoring your mushroom cultivation operations. Designed for precision and clarity, the portal provides comprehensive insights into humidity, temperature, and system performance.",
-    technologies: [{ name: "Figma", image: figma }],
-  },
-  {
     slug: "taskade",
     categories: ["UI/UX Design", "App Design"],
     title: "Taskade",
@@ -376,34 +326,6 @@ export const PROJECTS = [
     link: "",
     images: [],
     description: "A productivity app designed to simplify your life! Whether you’re managing tasks, organizing projects, or brainstorming ideas, Taskade provides a seamless and intuitive experience for everyone, including those with visual impairments.",
-    technologies: [{ name: "Figma", image: figma }],
-  },
-  {
-    slug: "instagram-redesign",
-    categories: ["UI/UX Design", "App Design"],
-    title: "Instagram UI Redesign",
-    image: instagram,
-    role: "UI/UX Designer",
-    problem: "Instagram’s interface had room for improvement in how social interactions and brand management feel on the platform.",
-    process: "I documented pain points from my own usage and community discussions, then explored redesign directions around feed layout, navigation, and profile management. I produced a full set of high-fidelity Figma screens applying modern design principles while preserving familiar Instagram patterns.",
-    solution: "Reimagined Instagram’s UI in Figma blending modern aesthetics with intuitive functionality for a refined social experience.",
-    link: "",
-    images: [],
-    description: "This is my personal Instagram’s reimagined user interface design, blending modern aesthetics with intuitive functionality to enhance your social experience.",
-    technologies: [{ name: "Figma", image: figma }],
-  },
-  {
-    slug: "vaxcare",
-    categories: ["UI/UX Design", "App Design"],
-    title: "VaxCare",
-    image: vaxcare,
-    role: "UI/UX Designer",
-    problem: "Individuals and families needed a simple, reliable solution for managing vaccine schedules and staying up-to-date on immunizations.",
-    process: "I mapped the end-to-end immunization journey — from onboarding, adding family members, viewing schedules, to receiving reminders. I designed each step in Figma with a calm, clinical aesthetic that builds trust, and validated flows through informal usability walkthroughs.",
-    solution: "Designed the VaxCare app in Figma, prioritizing user convenience with clear scheduling flows and easy immunization tracking.",
-    link: "",
-    images: [],
-    description: "Your comprehensive solution for vaccine scheduling and management. Designed to prioritize user convenience, VaxCare ensures that individuals and families stay up-to-date with their immunizations effortlessly.",
     technologies: [{ name: "Figma", image: figma }],
   },
   {
@@ -475,48 +397,6 @@ export const PROJECTS = [
     images: [],
     description: "I designed a Google Business poster for Scherrer Painting using Figma, focusing on clean design, cohesive branding, and engaging visuals to highlight the company’s painting services and boost online visibility.",
     technologies: [{ name: "Figma", image: figma }],
-  },
-  {
-    slug: "merryls-yellow-jersey",
-    categories: ["Graphic Design", "Jersey Design"],
-    title: "Merryl’s Yellow Jersey Design",
-    image: jersey1,
-    role: "Graphic Designer",
-    problem: "Merryl’s Consumer Goods Trading needed a bold basketball jersey that represented their team’s identity.",
-    process: "I gathered the team’s colour preferences and identity references, then explored pattern concepts in Photoshop. I presented two directions before finalising the black and yellow design with custom geometric patterns across the shoulder and side panels.",
-    solution: "Designed a striking black and yellow jersey in Photoshop with custom patterns blending tradition and modernity.",
-    link: "",
-    images: [],
-    description: "I designed this basketball jersey for Merryl’s Consumer Goods Trading, ensuring a striking combination of bold black and yellow patterns to highlight the team’s identity.",
-    technologies: [{ name: "Photoshop", image: photoshop }],
-  },
-  {
-    slug: "merryls-purple-jersey",
-    categories: ["Graphic Design", "Jersey Design"],
-    title: "Merryl’s Purple Jersey Design",
-    image: jersey3,
-    role: "Graphic Designer",
-    problem: "Merryl’s needed an energetic jersey design with a vibrant palette for a standout look on the court.",
-    process: "I explored vibrant stripe and colour block concepts before settling on the pink and purple stripe combination. I produced the design in Photoshop, applying proper jersey template guides to ensure accurate placement of numbers and branding elements.",
-    solution: "Created a pink and purple striped jersey in Photoshop with bold, playful numbering for an energetic aesthetic.",
-    link: "",
-    images: [],
-    description: "This vibrant jersey was crafted for Merryl’s, featuring a unique blend of pink and purple stripes for a standout look. The number is showcased in a bold and playful style, reflecting energy and enthusiasm.",
-    technologies: [{ name: "Photoshop", image: photoshop }],
-  },
-  {
-    slug: "lacno-jersey",
-    categories: ["Graphic Design", "Jersey Design"],
-    title: "Lacno S&G Jersey Design",
-    image: jersey2,
-    role: "Graphic Designer",
-    problem: "Lacno Sand & Gravel needed a professional, timeless jersey suitable for both competitive and recreational play.",
-    process: "I focused on a minimalist approach that would age well and translate clearly on the court. The black-and-white design was refined in Photoshop using jersey templates to verify placement and readability of numbers at a distance.",
-    solution: "Designed a minimalist black jersey with white accents in Photoshop for a clean, polished appearance.",
-    link: "",
-    images: [],
-    description: "I designed this basketball jersey for Lacno Sand & Gravel — a minimalist yet impactful black jersey with white accents. The clean design ensures a polished and timeless appearance.",
-    technologies: [{ name: "Photoshop", image: photoshop }],
   },
   {
     slug: "dost-certificates",
@@ -600,7 +480,7 @@ export const TECHNOLOGIES = [
 
 export const TECHNOLOGIES2 = [
   { image: vite,      delay: 4,   name: "Vite",       category: "Frontend" },
-  { image: next,      delay: 2,   name: "Next.js",    category: "Frontend" },
+  { image: next,      white: true, delay: 2,   name: "Next.js",    category: "Frontend" },
   { image: angular,   delay: 3.5, name: "Angular",    category: "Frontend" },
   { image: tailwind,  delay: 6,   name: "Tailwind",   category: "Frontend" },
   { image: bootstrap, delay: 5.5, name: "Bootstrap",  category: "Frontend" },
@@ -622,24 +502,23 @@ export const TECHNOLOGIES3 = [
   { image: skype,     delay: 2.5, name: "Skype",     category: "Developer Tools" },
 ];
 
-// Skills without an icon asset yet — shown as text-only placeholders on the
-// dedicated Skills page until a logo is added.
+// Shown only on the dedicated Skills page.
 export const EXTRA_SKILLS = [
-  { name: "Supabase",    delay: 3,   category: "Backend & Database" },
-  { name: "Node.js",     delay: 5,   category: "Backend & Database" },
-  { name: "Daisy UI",    delay: 7,   category: "Frontend" },
-  { name: "Cloudflare",  delay: 2,   category: "DevOps & Cloud" },
-  { name: "n8n",         delay: 3,   category: "CMS & No-Code" },
-  { name: "GoHighLevel", delay: 4.5, category: "CMS & No-Code" },
-  { name: "Claude",      delay: 2.5, category: "AI & Machine Learning" },
-  { name: "Claude Code", delay: 4,   category: "AI & Machine Learning" },
-  { name: "Codex",       delay: 5,   category: "AI & Machine Learning" },
-  { name: "ChatGPT",     delay: 3.5, category: "AI & Machine Learning" },
-  { name: "Antigravity", delay: 6,   category: "AI & Machine Learning" },
-  { name: "GitHub",      delay: 2,   category: "Developer Tools" },
-  { name: "VS Code",     delay: 3,   category: "Developer Tools" },
-  { name: "Discord",     delay: 4.5, category: "Developer Tools" },
-  { name: "ClickUp",     delay: 5.5, category: "Developer Tools" },
+  { image: supabase, name: "Supabase",    delay: 3,   category: "Backend & Database" },
+  { image: nodejs, name: "Node.js",     delay: 5,   category: "Backend & Database" },
+  { image: daisyui, name: "Daisy UI",    delay: 7,   category: "Frontend" },
+  { image: cloudflare, name: "Cloudflare",  delay: 2,   category: "DevOps & Cloud" },
+  { image: n8n, name: "n8n",         delay: 3,   category: "CMS & No-Code" },
+  { image: ghl, name: "GoHighLevel", delay: 4.5, category: "CMS & No-Code" },
+  { image: claude, name: "Claude",      delay: 2.5, category: "AI & Machine Learning" },
+  { image: claudecode, name: "Claude Code", delay: 4,   category: "AI & Machine Learning" },
+  { image: codex, name: "Codex",       delay: 5,   category: "AI & Machine Learning" },
+  { image: chatgpt, white: true, name: "ChatGPT",     delay: 3.5, category: "AI & Machine Learning" },
+  { image: antigravity, name: "Antigravity", delay: 6,   category: "AI & Machine Learning" },
+  { image: github, white: true, name: "GitHub",      delay: 2,   category: "Developer Tools" },
+  { image: vscode, name: "VS Code",     delay: 3,   category: "Developer Tools" },
+  { image: discord, name: "Discord",     delay: 4.5, category: "Developer Tools" },
+  { image: clickup, name: "ClickUp",     delay: 5.5, category: "Developer Tools" },
 ];
 
 
@@ -649,7 +528,7 @@ export const SERVICES = [
   { 
     icon: FaPencilRuler,   
     title: "Graphic Design", 
-    description: "I specialize in logo design, jersey layouts, signage, social media posts, and certificates." 
+    description: "I specialize in logo design, signage, social media posts, and certificates." 
   },
   { 
     icon: FaDraftingCompass, 
