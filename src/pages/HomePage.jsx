@@ -22,13 +22,50 @@ const THUMBS = [
   ["Inacio Construction", thumbInacio],
 ]
 
-// 22 weeks x 7 days, shade a (lightest) .. e (darkest), copied from the Figma graph
-const SHADES = { a: "#c2c2c2", b: "#a6a6a6", c: "#7a7a7a", d: "#4a4a4a", e: "#1e1e1e" }
-const WEEKS = [
-  "aeaacbb", "ccbccda", "bccacbe", "dabeccc", "ddbbdba", "abaeccd", "aacbbad", "abbceba",
-  "babbbbc", "adbdccb", "bcebcac", "bbbddad", "abaaeac", "abcaedd", "ddcaaaa", "acacbca",
-  "dabdaba", "dceadae", "ccaaaca", "cccbaad", "acdadde", "ecbacdb",
-]
+// contribution level 0 (none, lightest) .. 4 (most, darkest)
+const SHADES = ["#c2c2c2", "#a6a6a6", "#7a7a7a", "#4a4a4a", "#1e1e1e"]
+const WEEKS_SHOWN = 22
+const CACHE = "gh-contributions"
+const EMPTY = Array.from({ length: WEEKS_SHOWN }, () => Array(7).fill(0))
+
+// days (oldest first) -> the last WEEKS_SHOWN weeks as columns of 7 levels, Sunday first
+const toWeeks = (days) => {
+  const weeks = []
+  days.forEach(({ date, level }) => {
+    const dow = new Date(`${date}T00:00:00Z`).getUTCDay()
+    if (!weeks.length || dow === 0) weeks.push(Array(7).fill(0))
+    weeks.at(-1)[dow] = level
+  })
+  return weeks.slice(-WEEKS_SHOWN)
+}
+
+// real activity from a public contributions API; shows the last visit's data (or blanks) until it loads
+const useContributions = () => {
+  const [weeks, setWeeks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(CACHE)) ?? EMPTY
+    } catch {
+      return EMPTY
+    }
+  })
+  useEffect(() => {
+    const ctrl = new AbortController()
+    fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB.split("/").pop()}?y=last`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(({ contributions }) => {
+        const next = toWeeks(contributions)
+        setWeeks(next)
+        try {
+          localStorage.setItem(CACHE, JSON.stringify(next))
+        } catch {
+          /* storage unavailable */
+        }
+      })
+      .catch(() => {}) // keep what is shown if offline or the API is down
+    return () => ctrl.abort()
+  }, [])
+  return weeks
+}
 
 const useClock = () => {
   const [now, setNow] = useState(() => new Date())
@@ -49,6 +86,7 @@ const HomePage = () => {
   const fit = useFitHeight(DESIGN_HEIGHT)
   const { mode, setMode, style } = useBentoTheme()
   const { day, time } = useClock()
+  const weeks = useContributions()
   const dark = mode === "dark"
 
   return (
@@ -135,7 +173,7 @@ const HomePage = () => {
             <div className="flex flex-col gap-3.5">
               <Label>Case Studies</Label>
               <Title>
-                AI PRODUCTS, WEBSITES
+                SOFTWARE, WEBSITES
                 <br />
                 &amp; UX PROCESS.
               </Title>
@@ -156,9 +194,9 @@ const HomePage = () => {
               <Title>CONTRIBUTION GRAPH</Title>
             </div>
             <div className="grid w-full grid-flow-col grid-rows-7 auto-cols-fr gap-1 [filter:var(--flip)]" aria-hidden="true">
-              {WEEKS.flatMap((week, w) =>
-                [...week].map((shade, d) => (
-                  <div key={`${w}-${d}`} className="h-3.5 w-full rounded-[3px] sm:h-4" style={{ background: SHADES[shade] }} />
+              {weeks.flatMap((week, w) =>
+                week.map((level, d) => (
+                  <div key={`${w}-${d}`} className="h-3.5 w-full rounded-[3px] sm:h-4" style={{ background: SHADES[level] }} />
                 )),
               )}
             </div>

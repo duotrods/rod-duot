@@ -12,7 +12,7 @@ import elementor from "../assets/tools/elementor.png"
 
 const SITE = "https://alltimesconstruction.com/"
 const TOOLS = [["Figma", figma], ["WordPress", wordpress], ["Elementor", elementor]]
-const META = [["Role", "UI/UX design"], ["Timeline", "2026"], ["Platforms", "Responsive website"]]
+const META = [["Role", "UI/UX design and web development"], ["Timeline", "2026"], ["Platforms", "Responsive website"]]
 const POINTS = [
   ["Brand", "Red palette taken from the logo."],
   ["Layout", "12-column grid, bold headlines, varied sections."],
