@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import HomePage from "./pages/HomePage"
 import AboutPage from "./pages/AboutPage"
 import ContactPage from "./pages/ContactPage"
+import Seo from "./components/Seo"
 import AppShell from "./components/shell/AppShell"
 import ProjectsPage from "./pages/ProjectsPage"
 import CaseStudyPage from "./pages/CaseStudyPage"
@@ -11,6 +12,8 @@ import ExperiencePage from "./pages/ExperiencePage"
 
 // Home, About, Contact, Skills, Experience, Projects and case studies are standalone bento pages; every other page stays inside the sidebar shell until redesigned.
 const App = () => (
+  <>
+  <Seo />
   <Routes>
     <Route path="/" element={<HomePage />} />
     <Route path="/about" element={<AboutPage />} />
@@ -30,6 +33,7 @@ const App = () => (
       }
     />
   </Routes>
+  </>
 )
 
 export default App
