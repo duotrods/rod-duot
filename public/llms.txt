@@ -13,6 +13,7 @@
 ## Pages
 - https://rodu-ot.com/: home
 - https://rodu-ot.com/about: background, experience, education, certifications
+- https://rodu-ot.com/certifications: Coursera and Cisco cybersecurity and networking certificates
 - https://rodu-ot.com/experience: every role in detail
 - https://rodu-ot.com/projects: case studies (Lense, K2 Recovery, Inacio General Construction, All Times Construction, Family Dental and more)
 - https://rodu-ot.com/skills: tools and technologies

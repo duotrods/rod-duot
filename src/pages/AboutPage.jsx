@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { motion, useReducedMotion } from "framer-motion"
 import { Card, Label, Title, PAGE_CLASS, useBentoTheme, useFitHeight } from "../components/bento"
 import BentoNavbar from "../components/BentoNavbar"
@@ -7,6 +8,7 @@ import ToolsMarquee from "../components/ToolsMarquee"
 import { CERTIFICATIONS, EXPERIENCES } from "../constants"
 import portrait from "../assets/home/portrait.png"
 import glow from "../assets/about/glow.svg"
+import arrow from "../assets/home/arrow.svg"
 
 // "What I do best" slides
 const BEST = [
@@ -170,6 +172,9 @@ const AboutPage = () => {
                 {...certDrag}
               >
                 <Label>Certifications</Label>
+              <Link to="/certifications" aria-label="View all certifications" className="absolute right-[24px] top-[22px] transition-transform hover:-translate-y-0.5">
+                <img src={arrow} alt="" className="size-10 [filter:var(--flip)]" />
+              </Link>
                 <motion.div key={cert} initial={reduceMotion ? false : { opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4 }}>
                   <p className="mt-4 text-[27px] leading-[34px] text-[var(--text)]">{c.title.toUpperCase()}</p>
                   <p className="mt-4 text-[14px] text-[var(--soft)]">

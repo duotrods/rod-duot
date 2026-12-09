@@ -3,14 +3,14 @@ import HomePage from "./pages/HomePage"
 import AboutPage from "./pages/AboutPage"
 import ContactPage from "./pages/ContactPage"
 import Seo from "./components/Seo"
-import AppShell from "./components/shell/AppShell"
+import NotFoundPage from "./pages/NotFoundPage"
 import ProjectsPage from "./pages/ProjectsPage"
 import CaseStudyPage from "./pages/CaseStudyPage"
 import CertificationsPage from "./pages/CertificationsPage"
 import SkillsPage from "./pages/SkillsPage"
 import ExperiencePage from "./pages/ExperiencePage"
 
-// Home, About, Contact, Skills, Experience, Projects and case studies are standalone bento pages; every other page stays inside the sidebar shell until redesigned.
+// Every page is a standalone bento page.
 const App = () => (
   <>
   <Seo />
@@ -22,16 +22,8 @@ const App = () => (
     <Route path="/projects" element={<ProjectsPage />} />
     <Route path="/projects/:slug" element={<CaseStudyPage />} />
     <Route path="/experience" element={<ExperiencePage />} />
-    <Route
-      path="/*"
-      element={
-        <AppShell>
-          <Routes>
-            <Route path="/certifications" element={<CertificationsPage />} />
-          </Routes>
-        </AppShell>
-      }
-    />
+    <Route path="/certifications" element={<CertificationsPage />} />
+    <Route path="*" element={<NotFoundPage />} />
   </Routes>
   </>
 )

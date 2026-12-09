@@ -11,6 +11,7 @@ const PAGES = {
   "/about": ["About", "Software Engineer with a designer's eye. Rod Du-ot's background, experience, education and certifications."],
   "/experience": ["Work Experience", "Six roles across software development, web design and IT support, from Chellan Highway Safety Services to DOST Davao del Norte."],
   "/projects": ["Projects", "Selected software, UI/UX and web projects by Rod Du-ot, including Lense, K2 Recovery, Inacio General Construction and All Times Construction."],
+  "/certifications": ["Certifications", "Cybersecurity and networking certifications earned by Rod Du-ot from Coursera and Cisco Networking Academy."],
   "/skills": ["Skills & Tools", "The design and development tools Rod Du-ot uses every day, from Figma and React to Firebase and WordPress."],
   "/contact": ["Contact", "Have a project in mind, or need a software engineer who designs? Send Rod Du-ot a message."],
 }

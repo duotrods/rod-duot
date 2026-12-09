@@ -1,4 +1,5 @@
 import { useState } from "react"
+import emailjs from "emailjs-com"
 import { Card, Label, Title, PAGE_CLASS, useBentoTheme, useFitHeight } from "../components/bento"
 import BentoNavbar from "../components/BentoNavbar"
 import { SOCIALS } from "../components/socials"
@@ -14,6 +15,9 @@ import dot from "../assets/home/dot.svg"
 // brand-coloured logos from the Contact design; only the mail glyph is monochrome
 const ICONS = { Twitter: twitter, Dribbble: dribbble, Instagram: instagram, LinkedIn: linkedin, Behance: behance, Email: email }
 
+// same EmailJS account the old form used; the public key is meant to be in browser code
+const EMAILJS = ["service_0v9gjbl", "template_ufqsnoa", "10gjJhFMrhNyGG-Mk"]
+
 const FIELD = "w-full rounded-[18px] border-[1.5px] border-white/80 bg-white/55 px-[18px] text-[15px] text-[#151515] outline-none placeholder:text-[#8a8a8a] focus:border-[#151515]"
 
 const ContactPage = () => {
@@ -21,14 +25,25 @@ const ContactPage = () => {
   // content is 988 tall; 120 = padding + navbar + gap, kept full size so the navbar matches other pages
   const fit = useFitHeight(988, 120)
   const [form, setForm] = useState({ name: "", email: "", message: "" })
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+  const [status, setStatus] = useState(null) // null | "sending" | "sent" | "failed"
+  const set = (k) => (e) => {
+    setForm({ ...form, [k]: e.target.value })
+    if (status !== "sending") setStatus(null)
+  }
 
-  // no backend: hand the message to the visitor's mail app
   const submit = (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`Project enquiry from ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`)
-    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
+    setStatus("sending")
+    emailjs
+      .send(EMAILJS[0], EMAILJS[1], form, EMAILJS[2])
+      .then(() => {
+        setForm({ name: "", email: "", message: "" })
+        setStatus("sent")
+      })
+      .catch((err) => {
+        console.error("EmailJS failed", err)
+        setStatus("failed")
+      })
   }
 
   return (
@@ -76,9 +91,19 @@ const ContactPage = () => {
                   Message
                   <textarea required value={form.message} onChange={set("message")} placeholder="Tell me about your project..." className={`${FIELD} min-h-[160px] flex-1 resize-none py-[18px]`} />
                 </label>
-                <button type="submit" className="flex h-14 w-fit cursor-pointer items-center gap-3 rounded-[28px] bg-[var(--text)] px-7 text-[15px] font-medium text-[var(--from)]">
-                  SEND MESSAGE <span className="text-[18px] font-normal">↗</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <button type="submit" disabled={status === "sending"} className="flex h-14 w-fit cursor-pointer items-center gap-3 rounded-[28px] bg-[var(--text)] px-7 text-[15px] font-medium text-[var(--from)] disabled:cursor-wait disabled:opacity-60">
+                    {status === "sending" ? "SENDING..." : "SEND MESSAGE"} <span className="text-[18px] font-normal">↗</span>
+                  </button>
+                  <p role="status" className="text-[14px] text-[var(--text)]">
+                    {status === "sent" && "Message sent. I'll get back to you soon."}
+                    {status === "failed" && (
+                      <>
+                        Couldn&apos;t send. Try again or email <a href={`mailto:${CONTACT.email}`} className="underline">{CONTACT.email}</a>.
+                      </>
+                    )}
+                  </p>
+                </div>
               </form>
             </Card>
           </section>
