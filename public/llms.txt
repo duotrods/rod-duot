@@ -1,0 +1,25 @@
+# Rod Du-ot
+
+> Software Developer and UI/UX Designer based in Davao City, Philippines. Builds full-stack web apps with React, TypeScript, Node.js, Firebase and Supabase, and designs interfaces in Figma that ship as WordPress and Elementor websites.
+
+## Facts
+- Full name: Rod Olinor Javines Du-ot. Also known as Rod Du-ot, Rro Du-ot, Rod Javinz, Tobe Javinz and Rr Du-ot.
+- Current role: Software Developer at Chellan Highway Safety Services Ltd (since Nov 2025), building Lense, a role-based incident and CCTV fault platform for UK highway schemes.
+- Previous roles: Web Designer / Web Developer at Fblinking (US, remote), Web Developer / GHL Specialist at DCB Digitals (Australia, remote), Web Designer / WordPress Developer / Virtual Assistant at SixEleven Global Services and Solutions, IT Support Specialist at Aces Polytechnic College, Web Developer intern at DOST Davao del Norte.
+- Education: BS in Information Technology, Davao del Norte State College, class of 2024.
+- Recognition: the DOST Customer Satisfaction Feedback System won 2nd Best Innovation at the DOST Region XI 2024 Best Innovation Competition.
+- Contact: duotrodolinor@gmail.com
+
+## Pages
+- https://rodu-ot.com/: home
+- https://rodu-ot.com/about: background, experience, education, certifications
+- https://rodu-ot.com/certifications: Coursera and Cisco cybersecurity and networking certificates
+- https://rodu-ot.com/experience: every role in detail
+- https://rodu-ot.com/projects: case studies (Lense, K2 Recovery, Inacio General Construction, All Times Construction, Family Dental and more)
+- https://rodu-ot.com/skills: tools and technologies
+- https://rodu-ot.com/contact: contact form and links
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/rod-olinor-du-ot-87a912278/
+- Behance: https://www.behance.net/rodolinorduot
+- GitHub: https://github.com/duotrods
