@@ -13,6 +13,15 @@ import email from "../assets/contact/email.svg"
 import dot from "../assets/home/dot.svg"
 
 // brand-coloured logos from the Contact design; only the mail glyph is monochrome
+// keep in sync with the FAQPage data in index.html
+const FAQ = [
+  ["Who is Rod Du-ot?", "A Software Developer and UI/UX Designer based in Davao City, Philippines, building full-stack apps and websites."],
+  ["Where are you based?", "Davao City, Philippines. I work remotely with clients and teams worldwide."],
+  ["What do you do?", "Software engineering with React, TypeScript, Node.js, Firebase and Supabase; UI/UX design in Figma; WordPress and Elementor sites, from idea to launch."],
+  ["Where do you work now?", "Software Developer at Chellan Highway Safety Services Ltd, building Lense for UK highway schemes."],
+  ["How can I contact you?", `Use the form above, or email ${CONTACT.email}.`],
+]
+
 const ICONS = { Twitter: twitter, Dribbble: dribbble, Instagram: instagram, LinkedIn: linkedin, Behance: behance, Email: email }
 
 // same EmailJS account the old form used; the public key is meant to be in browser code
@@ -109,10 +118,19 @@ const ContactPage = () => {
           </section>
 
           <section className="grid gap-2 md:grid-cols-2 lg:flex-[400_1_0%] lg:grid-cols-[460fr_487fr_460fr]">
-            <Card href={`mailto:${CONTACT.email}`} className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:min-h-[400px]" arrowClass="bottom-[29.5px] right-[29.5px]">
-              <Label>Email</Label>
-              <Title>SAY HELLO</Title>
-              <p className="break-all text-[14px] text-[var(--text)]">{CONTACT.email}</p>
+            <Card className="flex min-h-[200px] flex-col gap-3.5 p-7 lg:min-h-[400px]">
+              <Label>FAQ</Label>
+              <div className="-mr-2 flex min-h-0 flex-1 flex-col overflow-y-auto pr-2">
+                {FAQ.map(([q, a]) => (
+                  <details key={q} className="group border-t border-[var(--divider)] py-3 first:border-t-0 first:pt-0">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-medium text-[var(--text)]">
+                      {q}
+                      <span className="text-[18px] leading-none text-[var(--muted)] transition-transform group-open:rotate-45" aria-hidden>+</span>
+                    </summary>
+                    <p className="mt-2 text-[13px] text-[var(--muted)]">{a}</p>
+                  </details>
+                ))}
+              </div>
             </Card>
 
             <div className="grid grid-cols-3 gap-2 md:order-last md:col-span-2 lg:order-none lg:col-span-1">
